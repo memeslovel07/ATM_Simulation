@@ -16,8 +16,10 @@ import baseframe.BaseFrame;
 public class Transaction extends BaseFrame implements ActionListener {
 
 	JButton deposit, withdraw, fastCash, miniStatement, pinChange, balance, exit;
+    String pin;
 
-	public Transaction() {
+	public Transaction(String pin) {
+        this.pin = pin;
 
 		setSize(900, 900);
 		setLocation(300, 0);
@@ -89,19 +91,23 @@ public class Transaction extends BaseFrame implements ActionListener {
 		if (e.getSource() == exit) {
 			System.exit(0);
 		} else if (e.getSource() == deposit) {
-			
-			new Deposit();
+			new Deposit(pin);
 			dispose();
 		} else if (e.getSource() == withdraw) {
-			System.out.println("Withdraw clicked");
+			new Withdraw(pin);
+			dispose();
 		} else if (e.getSource() == fastCash) {
-			System.out.println("Fast Cash clicked");
+			new FastCash(pin);
+			dispose();
 		} else if (e.getSource() == miniStatement) {
-			System.out.println("Mini Statement clicked");
+			new MiniStatement(pin);
+			dispose();
 		} else if (e.getSource() == pinChange) {
-			System.out.println("Pin Change clicked");
+			new PinChange(pin);
+			dispose();
 		} else if (e.getSource() == balance) {
-			System.out.println("Balance Enquiry clicked");
+			new BalanceEnquiry(pin);
+			dispose();
 		}
 	}
 

@@ -13,14 +13,21 @@ import javax.swing.JOptionPane;
 import javax.swing.JTextField;
 
 import baseframe.BaseFrame;
+import db.MyConnection;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
+import java.util.Date;
 
 @SuppressWarnings("serial")
 public class Deposit extends BaseFrame implements ActionListener {
 
     JTextField amountField;
     JButton depositBtn, backBtn, cancelBtn;
+    String pin;
 
-    public Deposit() {
+    public Deposit(String pin) {
+        this.pin = pin;
 
         setSize(900, 900);
         setLocation(300, 0);
@@ -78,7 +85,7 @@ public class Deposit extends BaseFrame implements ActionListener {
             System.exit(0);
 
         } else if (e.getSource() == backBtn) {
-            new Transaction();
+            new Transaction(pin);
             dispose();
 
         } else if (e.getSource() == depositBtn) {
@@ -108,7 +115,14 @@ public class Deposit extends BaseFrame implements ActionListener {
                     return;
                 }
 
-                // 🔜 DB logic will come here
+                Connection conn = MyConnection.getConnection();
+                PreparedStatement ps = conn.prepareStatement("INSERT INTO bank (pin, date, type, amount) VALUES (?, ?, ?, ?)");
+                ps.setString(1, pin);
+                ps.setString(2, new Date().toString());
+                ps.setString(3, "Deposit");
+                ps.setString(4, String.valueOf(amount));
+                ps.executeUpdate();
+
                 JOptionPane.showMessageDialog(
                         this,
                         "₹ " + amount + " Deposited Successfully",
@@ -116,7 +130,7 @@ public class Deposit extends BaseFrame implements ActionListener {
                         JOptionPane.INFORMATION_MESSAGE
                 );
 
-                new Transaction();
+                new Transaction(pin);
                 dispose();
 
             } catch (NumberFormatException ex) {
@@ -126,7 +140,10 @@ public class Deposit extends BaseFrame implements ActionListener {
                         "Error",
                         JOptionPane.ERROR_MESSAGE
                 );
-            }
+            } catch (SQLException e1) {
+				// TODO Auto-generated catch block
+				e1.printStackTrace();
+			}
         }
     }
 }

@@ -124,7 +124,7 @@ public class Login extends BaseFrame implements ActionListener {
 		                }
 
 		                load.dispose();
-		                new Transaction();
+		                new Transaction(pinno);
 		                dispose();
 		            }).start();
 
